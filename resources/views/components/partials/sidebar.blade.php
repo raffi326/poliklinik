@@ -77,6 +77,11 @@
             <i class="fas fa-pills w-4 text-center"></i>
             Manajemen Obat
         </a>
+        <a href="{{ route('admin.profile') }}"
+            class="{{ $baseLink }} {{ request()->routeIs('admin.profile*') ? $active : $inactive }}">
+            <i class="fas fa-user-gear w-4 text-center"></i>
+            Profile
+        </a>
         
        @endif
 
@@ -99,6 +104,16 @@
             class="{{ ($baseLink ?? '') . (request()->routeIs('pasien.daftar') ? $active : $inactive) }}">
                 <i class="fas fa-house-medical w-4 text-center"></i>
                 Pendaftaran Periksa
+            </a>
+            <a href="{{ route('pasien.riwayat.index') }}"
+                class="{{ $baseLink }} {{ request()->routeIs('pasien.riwayat.*') ? $active : $inactive }}">
+                <i class="fas fa-clock-rotate-left w-4 text-center"></i>
+                Riwayat Pendaftaran
+            </a>
+            <a href="{{ route('pasien.profile') }}"
+                class="{{ $baseLink }} {{ request()->routeIs('pasien.profile*') ? $active : $inactive }}">
+                <i class="fas fa-user-gear w-4 text-center"></i>
+                Profile
             </a>
 
         </div>
@@ -137,6 +152,11 @@
                 class="{{ $baseLink }} {{ request()->routeIs('riwayat-pasien.*') ? $active : $inactive }}">
                 <i class="fas fa-clock-rotate-left w-4 text-center"></i>
                 Riwayat Pasien
+            </a>
+            <a href="{{ route('dokter.profile') }}"
+                class="{{ $baseLink }} {{ request()->routeIs('dokter.profile*') ? $active : $inactive }}">
+                <i class="fas fa-user-gear w-4 text-center"></i>
+                Profile
             </a>
             
         </div>

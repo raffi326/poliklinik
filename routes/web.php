@@ -10,6 +10,8 @@ use App\Http\Controllers\Dokter\JadwalPeriksaController;
 use App\Http\Controllers\Dokter\PeriksaPasienController;
 use App\Http\Controllers\Dokter\RiwayatPasienController;
 use App\Http\Controllers\Pasien\PoliController;
+use App\Http\Controllers\Pasien\RiwayatPoliController;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -27,10 +29,23 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
+
+    // Export Excel & PDF (didefinisikan sebelum resource agar tidak bentrok)
+    Route::get('/dokter/export/excel', [DokterController::class, 'exportExcel'])->name('dokter.export.excel');
+    Route::get('/dokter/export/pdf', [DokterController::class, 'exportPdf'])->name('dokter.export.pdf');
+    Route::get('/pasien/export/excel', [PasienController::class, 'exportExcel'])->name('pasien.export.excel');
+    Route::get('/pasien/export/pdf', [PasienController::class, 'exportPdf'])->name('pasien.export.pdf');
+    Route::get('/obat/export/excel', [ObatController::class, 'exportExcel'])->name('obat.export.excel');
+    Route::get('/obat/export/pdf', [ObatController::class, 'exportPdf'])->name('obat.export.pdf');
+
     Route::resource('polis', AdminPoliController::class);
     Route::resource('dokter', DokterController::class);
     Route::resource('pasien', PasienController::class);
     Route::resource('obat', ObatController::class);
+
+    // Profile & ganti password
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('admin.profile');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('admin.profile.password');
 });
 
 
@@ -54,6 +69,10 @@ Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () 
         ->name('riwayat-pasien.index');
     Route::get('/riwayat-pasien/{id}', [RiwayatPasienController::class, 'show'])
         ->name('riwayat-pasien.show');
+
+    // Profile & ganti password
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('dokter.profile');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('dokter.profile.password');
 });
 
 Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () {
@@ -65,4 +84,12 @@ Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () 
 
     Route::post('/daftar', [PoliController::class, 'submit'])
         ->name('pasien.daftar.submit');
+
+    // Riwayat pendaftaran poli
+    Route::get('/riwayat', [RiwayatPoliController::class, 'index'])->name('pasien.riwayat.index');
+    Route::get('/riwayat/{id}', [RiwayatPoliController::class, 'show'])->name('pasien.riwayat.show');
+
+    // Profile & ganti password
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('pasien.profile');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('pasien.profile.password');
 });

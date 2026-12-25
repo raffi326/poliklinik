@@ -30,11 +30,16 @@
                         @foreach ($obats as $obat)
                             <option value="{{ $obat->id }}"
                                 data-nama="{{ $obat->nama_obat }}"
-                                data-harga="{{ $obat->harga }}">
+                                data-harga="{{ $obat->harga }}"
+                                @disabled($obat->stok < 1)>
                                 {{ $obat->nama_obat }} - Rp{{ number_format($obat->harga) }}
+                                (Stok: {{ $obat->stok }}){{ $obat->stok < 1 ? ' - Habis' : '' }}
                             </option>
                         @endforeach
                     </select>
+                    @error('obat_json')
+                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 {{-- Obat Terpilih --}}

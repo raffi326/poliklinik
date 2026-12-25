@@ -39,7 +39,7 @@ class JadwalPeriksaController extends Controller
     }
 
     public function edit($id){
-        $jadwalPeriksa = JadwalPeriksa::findOrFail($id);
+        $jadwalPeriksa = JadwalPeriksa::where('id_dokter', Auth::id())->findOrFail($id);
         return view('dokter.jadwal-periksa.edit', compact('jadwalPeriksa'));
     }
 
@@ -50,7 +50,7 @@ class JadwalPeriksaController extends Controller
             'jam_selesai' => 'required'
         ]);
 
-        $jadwalPeriksa = JadwalPeriksa::findOrFail($id);
+        $jadwalPeriksa = JadwalPeriksa::where('id_dokter', Auth::id())->findOrFail($id);
         $jadwalPeriksa->update([
             'hari' => $request->hari,
             'jam_mulai' => $request->jam_mulai,
@@ -63,7 +63,7 @@ class JadwalPeriksaController extends Controller
     }
 
     public function destroy(string $id){
-        $jadwalPeriksa = JadwalPeriksa::findOrFail($id);
+        $jadwalPeriksa = JadwalPeriksa::where('id_dokter', Auth::id())->findOrFail($id);
         $jadwalPeriksa->delete();
 
         return redirect()->route('jadwal-periksa.index')

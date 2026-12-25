@@ -7,14 +7,6 @@
         </h2>
     </div>
 
-    {{-- Alert Flash Message --}}
-    @if (session('message'))
-    <div class="alert alert-{{ session('type') ?? 'success' }} mb-4 rounded-xl shadow-sm" role="alert">
-        <i class="fas fa-{{ session('type') == 'danger' ? 'circle-xmark' : 'circle-check' }}"></i>
-        <span>{{ session('message') }}</span>
-    </div>
-    @endif
-
     {{-- Card --}}
     <div class="card bg-base-100 shadow-md rounded-2 border">
         <div class="card-body p-0">

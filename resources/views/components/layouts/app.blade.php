@@ -39,6 +39,14 @@
                 </div>
                 @endif
 
+                @if(session('message'))
+                @php $isError = in_array(session('type'), ['error', 'danger']); @endphp
+                <div class="alert {{ $isError ? 'alert-error' : 'alert-success' }} mb-4 rounded-xl shadow-sm">
+                    <i class="fas {{ $isError ? 'fa-circle-xmark' : 'fa-check-circle' }}"></i>
+                    <span>{{ session('message') }}</span>
+                </div>
+                @endif
+
                 @if(session('error'))
                 <div class="alert alert-error mb-4 rounded-xl shadow-sm">
                     <i class="fas fa-circle-xmark"></i>

@@ -30,13 +30,15 @@ class PoliController extends Controller
             'id_poli' => 'required|exists:poli,id',
             'id_jadwal' => 'required|exists:jadwal_periksa,id',
             'keluhan' => 'nullable|string',
-            'id_pasien' => 'required|exists:users,id',
+        ], [
+            'id_poli.required' => 'Poli wajib dipilih.',
+            'id_jadwal.required' => 'Jadwal periksa wajib dipilih.',
         ]);
 
         $jumlahSudahDaftar = DaftarPoli::where('id_jadwal', $request->id_jadwal)->count();
 
         DaftarPoli::create([
-            'id_pasien' => $request->id_pasien,
+            'id_pasien' => Auth::id(),
             'id_jadwal' => $request->id_jadwal,
             'keluhan' => $request->keluhan,
             'no_antrian' => $jumlahSudahDaftar + 1,
